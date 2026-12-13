@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name">RideEase - Ride Booking</string>
+    <string name="splash_title">RideEase</string>
+    <string name="splash_subtitle">Your reliable ride booking companion</string>
+    <string name="btn_get_started">Get Started</string>
+
+    <!-- Login -->
+    <string name="title_login">Welcome Back</string>
+    <string name="subtitle_login">Sign in to book your ride</string>
+    <string name="hint_email">Email or Username</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_register_prompt">Don\'t have an account? Register</string>
+    <string name="btn_forgot_password">Forgot Password?</string>
+
+    <!-- Register -->
+    <string name="title_register">Create Account</string>
+    <string name="subtitle_register">Sign up to get started</string>
+    <string name="hint_name">Full Name</string>
+    <string name="hint_confirm_password">Confirm Password</string>
+    <string name="btn_register">Register</string>
+    <string name="btn_login_prompt">Already have an account? Login</string>
+
+    <!-- Forgot Password -->
+    <string name="title_forgot_password">Password Recovery</string>
+    <string name="subtitle_forgot_password">Enter your email to receive recovery instructions</string>
+    <string name="btn_send_recovery">Send Recovery Code</string>
+
+    <!-- Reset Password -->
+    <string name="title_reset_password">Reset Password</string>
+    <string name="subtitle_reset_password">Enter your new password</string>
+    <string name="hint_new_password">New Password</string>
+    <string name="btn_reset_password">Update Password</string>
+
+    <!-- Dashboard -->
+    <string name="title_dashboard">Ride Dashboard</string>
+    <string name="greeting">Hello, Traveler!</string>
+    <string name="module_book_ride">Book Ride</string>
+    <string name="module_my_rides">My Rides</string>
+    <string name="module_history">Ride History</string>
+    <string name="module_wallet">Wallet</string>
+    <string name="module_promos">Promos</string>
+    <string name="module_profile">Profile &amp; Settings</string>
+
+    <!-- Profile & Logout -->
+    <string name="title_profile">User Profile</string>
+    <string name="label_name">Name: Haseeb (24-A-1031)</string>
+    <string name="label_email">Email: haseeb@rideease.com</string>
+    <string name="label_phone">Phone: Not provided</string>
+    <string name="btn_logout">Logout</string>
+
+    <!-- Book Ride -->
+    <string name="title_book_ride">Book a Ride</string>
+    <string name="hint_pickup">Pickup Location</string>
+    <string name="hint_dropoff">Dropoff Location</string>
+    <string name="btn_find_driver">Find Driver</string>
+
+    <!-- Ride History -->
+    <string name="title_ride_history">Ride History</string>
+    <string name="sample_ride_1">Airport Dropoff - $24.50 (Completed)</string>
+    <string name="sample_ride_2">Downtown Office - $12.00 (Completed)</string>
+
+    <!-- Validation Errors -->
+    <string name="error_empty_field">Field cannot be empty</string>
+    <string name="error_invalid_email">Please enter a valid email</string>
+    <string name="error_short_password">Password must be at least 6 characters</string>
+    <string name="error_password_match">Passwords do not match</string>
+</resources>
