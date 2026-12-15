@@ -1,4 +1,4 @@
-# RideEase - Ride Booking System (Assignment 3 Extension)
+# RideEase - Ride Booking System (Assignment 4 Extension)
 
 **Student Name:** Haseeb  
 **Student ID:** 24-A-1031  
@@ -7,55 +7,70 @@
 ---
 
 ## Project Overview
-**RideEase** is an advanced Android ride booking application built using Java and XML layouts. Extending Assignment 2, **Assignment 3** incorporates advanced UI navigation patterns, local data lists, adapters, menus, and interactive list item actions.
+**RideEase** is an advanced Android ride booking application built using Java and XML layouts. Extending Assignments 2 & 3, **Assignment 4** integrates robust offline local storage (`SQLite` & `SharedPreferences`), asynchronous external API integration (`HttpURLConnection` GET/POST), and a fully functional Mini Browser (`WebView`).
 
 ---
 
-## Assignment 3 New Features & Technical Implementation
+## Assignment 4 New Features & Technical Implementation
 
-1. **Local Data Source & Adapter (`ListView`)**
-   - Implemented a local Java list (`ArrayList<RideItem>`) of sample active and past rides.
-   - Used a custom `RideAdapter` extending `ArrayAdapter<RideItem>` to bind ride data to custom card layouts (`item_ride.xml`).
+1. **Offline Storage (`SQLite` & `SharedPreferences`)**
+   - **`SQLiteOpenHelper` (`RideDatabaseHelper.java`)**: Manages local storage for active and history ride records. The app loads and displays locally saved rides when offline.
+   - **`SharedPreferences` (`SessionManager.java`)**: Manages user session state and authentication settings locally.
 
-2. **Tabbed Navigation (`TabLayout` + `ViewPager2`)**
-   - Integrated `TabLayout` and `ViewPager2` via `ViewPagerAdapter` (FragmentStateAdapter) to seamlessly switch between:
-     - **Home**: Dashboard grid modules (Book Ride, My Rides, Ride History, Wallet, Promos, Profile).
-     - **My Rides**: Active rides with interactive items.
-     - **Ride History**: Completed past rides.
+2. **External API Demo & Networking**
+   - **Background Threading**: All network operations run off the main UI thread using `Executors.newSingleThreadExecutor()`.
+   - **GET Request**: The "Sync API Rides" button fetches sample posts from `https://jsonplaceholder.typicode.com/posts?_limit=5` and stores/displays them locally.
+   - **POST Request**: Demonstrates sending ride booking data to `https://jsonplaceholder.typicode.com/posts` via `HttpURLConnection`.
+   - **Permission**: Configured `<uses-permission android:name="android.permission.INTERNET" />` in `AndroidManifest.xml`.
 
-3. **Navigation Drawer (`DrawerLayout` + `NavigationView`)**
-   - Added a Navigation Drawer accessible from the action bar toggle.
-   - Provides quick access to Book Ride, My Rides, Ride History, Wallet, Profile, and Logout.
-
-4. **Options Menu**
-   - Added an options menu in the toolbar with actions: Search, Settings, and About RideEase.
-
-5. **Context Menu & PopupMenu**
-   - **Context Menu**: Registered on the ListView items in the My Rides tab, allowing users to **Edit** or **Delete** ride entries via long-press.
-   - **PopupMenu**: Attached to a menu button on each ride item in the adapter, providing quick options (**Edit**, **Delete**, **View Details**).
+3. **Mini Browser Activity (`BrowserActivity.java`)**
+   - Implements a dedicated Mini Browser with a URL input field, **Go**, **Back**, **Forward**, and **Reload** controls powered by `WebView`.
+   - Accessible directly via the Navigation Drawer.
 
 ---
 
-## Preserved Assignment 2 Features
-- **Splash & Authentication Screens**: Splash, Login, Register, Forgot Password, and Reset Password activities with robust input validation.
-- **Explicit Intents**: Seamless navigation across activities with data passing and state management.
-- **Resource Management**: Default strings, light/dark theme colors (`values-night/colors.xml`), and vector drawables (`ic_car`, `ic_route`, `ic_history`, `ic_wallet`, `ic_gift`, `ic_person`).
+## Postman Testing Instructions for External API
+
+To test the external API endpoints used in RideEase outside the app:
+1. **GET Request (Fetch Posts / Sync Rides)**:
+   - Method: `GET`
+   - URL: `https://jsonplaceholder.typicode.com/posts?_limit=5`
+   - Description: Returns a JSON array of sample post objects simulating remote ride/trip updates.
+2. **POST Request (Ride Booking Demo)**:
+   - Method: `POST`
+   - URL: `https://jsonplaceholder.typicode.com/posts`
+   - Header: `Content-Type: application/json`
+   - Body (JSON):
+     ```json
+     {
+       "title": "RideBooking",
+       "body": "Haseeb 24-A-1031 RideEase",
+       "userId": 1
+     }
+     ```
+   - Description: Simulates sending booking confirmation data to a backend server.
 
 ---
 
-## Navigation & UI Flow Diagram
+## Preserved Assignments 2 & 3 Features
+- Splash, Login, Register, Forgot Password, and Reset Password activities with input validation.
+- Dashboard with Tabs (`Home`, `My Rides`, `Ride History`) and Navigation Drawer.
+- Context Menus & Popup Menus for ride items.
+
+---
+
+## Navigation Flow Diagram
 
 ```mermaid
 graph TD
     Splash[SplashActivity] --> Login[LoginActivity]
-    Login -->|Success| Dashboard[DashboardActivity / Tabs]
-    Login --> Register[RegisterActivity]
-    Login --> Forgot[ForgotPasswordActivity]
+    Login -->|Success| Dashboard[DashboardActivity / Tabs & Drawer]
     Dashboard --> TabHome[Home Tab - Grid]
-    Dashboard --> TabMyRides[My Rides Tab - ListView + Context/Popup Menus]
+    Dashboard --> TabMyRides[My Rides Tab - SQLite + API Sync]
     Dashboard --> TabHistory[Ride History Tab]
+    Dashboard --> Browser[Mini Browser Activity - WebView]
     Dashboard --> Drawer[Navigation Drawer]
-    Drawer --> Book[BookRideActivity]
+    Drawer --> Browser
     Drawer --> Profile[ProfileActivity]
     Drawer --> Logout[Logout -> Login]
 ```

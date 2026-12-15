@@ -41,6 +41,9 @@
     <string name="module_wallet">Wallet</string>
     <string name="module_promos">Promos</string>
     <string name="module_profile">Profile &amp; Settings</string>
+    <string name="module_browser">Mini Browser</string>
+    <string name="btn_sync_api">Sync API Rides</string>
+    <string name="btn_post_ride">POST Ride Demo</string>
 
     <!-- Profile & Logout -->
     <string name="title_profile">User Profile</string>
@@ -62,7 +65,15 @@
     <string name="sample_route">Airport to Downtown</string>
     <string name="sample_fare_status">$24.50 • Completed</string>
     <string name="more_options">More options</string>
-    <string name="my_rides_instruction">My Active Rides (Long press for Context Menu)</string>
+    <string name="my_rides_instruction">My Active Rides (Stored in SQLite Offline)</string>
+
+    <!-- Browser -->
+    <string name="title_browser">RideEase Mini Browser</string>
+    <string name="hint_url">Enter URL (e.g. https://google.com)</string>
+    <string name="btn_go">Go</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_forward">Forward</string>
+    <string name="btn_reload">Reload</string>
 
     <!-- Menus -->
     <string name="menu_session">Session</string>

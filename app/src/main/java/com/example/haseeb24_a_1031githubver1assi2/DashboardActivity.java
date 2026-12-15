@@ -89,6 +89,9 @@ public class DashboardActivity extends AppCompatActivity {
             } else if (id == R.id.nav_profile) {
                 startActivity(new Intent(DashboardActivity.this, ProfileActivity.class));
                 return true;
+            } else if (id == R.id.nav_browser) {
+                startActivity(new Intent(DashboardActivity.this, BrowserActivity.class));
+                return true;
             } else if (id == R.id.nav_logout) {
                 Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(DashboardActivity.this, LoginActivity.class);

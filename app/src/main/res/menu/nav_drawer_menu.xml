@@ -21,6 +21,10 @@
             android:id="@+id/nav_profile"
             android:icon="@drawable/ic_person"
             android:title="@string/module_profile" />
+        <item
+            android:id="@+id/nav_browser"
+            android:icon="@drawable/ic_history"
+            android:title="@string/module_browser" />
     </group>
     <item android:title="@string/menu_session">
         <menu>
