@@ -7,13 +7,13 @@ public class SessionManager {
     private static final String PREF_NAME = "RideEaseSession";
     private static final String KEY_USER_EMAIL = "user_email";
     private static final String KEY_IS_LOGGED_IN = "is_logged_in";
+    private static final String KEY_REMEMBERED_EMAIL = "remembered_email";
+    private static final String KEY_REMEMBER_ME = "remember_me";
 
-    private SharedPreferences pref;
-    private SharedPreferences.Editor editor;
-    private Context context;
+    private final SharedPreferences pref;
+    private final SharedPreferences.Editor editor;
 
     public SessionManager(Context context) {
-        this.context = context;
         pref = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         editor = pref.edit();
     }
@@ -32,8 +32,28 @@ public class SessionManager {
         return pref.getBoolean(KEY_IS_LOGGED_IN, false);
     }
 
+    public void saveRememberedEmail(String email, boolean remember) {
+        editor.putBoolean(KEY_REMEMBER_ME, remember);
+        if (remember) {
+            editor.putString(KEY_REMEMBERED_EMAIL, email);
+        } else {
+            editor.remove(KEY_REMEMBERED_EMAIL);
+        }
+        editor.apply();
+    }
+
+    public String getRememberedEmail() {
+        return pref.getString(KEY_REMEMBERED_EMAIL, "");
+    }
+
+    public boolean isRememberMeChecked() {
+        return pref.getBoolean(KEY_REMEMBER_ME, false);
+    }
+
     public void logoutUser() {
-        editor.clear();
+        // Keep remembered email if user wants, or clear login state
+        editor.putBoolean(KEY_IS_LOGGED_IN, false);
+        editor.remove(KEY_USER_EMAIL);
         editor.apply();
     }
 }
